@@ -137,57 +137,62 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 .news li + li { border-top: 1px dashed var(--rule); }
 .news .venue { justify-self: start; } */
 
-/* News scrolling container */
+/* ---------- News ---------- */
+
+/* Scrolling container */
 .news-container {
   max-height: 300px;
   overflow-y: auto;
   padding-right: 12px;
   margin-top: 15px;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
 }
 
 /* News list */
 .news {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
-/* Individual news items */
+/* News items */
 .news li {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
   padding: 10px 0;
-  border-bottom: 1px solid #e5e5e5;
   line-height: 1.6;
 }
 
-/* Venue name */
-.news .venue {
-  justify-self: start;
-  font-weight: 600;
-  color: #2563a6;
+.news li + li {
+  border-top: 1px dashed var(--rule);
 }
 
-/* Scrollbar styling */
+/* Venue badges */
+.news .venue {
+  justify-self: start;
+}
+
+/* Scrollbar */
 .news-container::-webkit-scrollbar {
   width: 6px;
 }
 
 .news-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
   border-radius: 10px;
 }
 
 .news-container::-webkit-scrollbar-thumb {
-  background: #aaa;
+  background: var(--rule);
   border-radius: 10px;
 }
 
 .news-container::-webkit-scrollbar-thumb:hover {
-  background: #666;
+  background: var(--muted);
 }
 
 /* Mobile responsiveness */
@@ -197,11 +202,17 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
   }
 
   .news li {
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 120px minmax(0, 1fr);
     gap: 10px;
   }
 }
 
+@media (max-width: 560px) {
+  .news li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
 
 /* Publications */
 .year-group { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 24px; margin-bottom: 20px; }
