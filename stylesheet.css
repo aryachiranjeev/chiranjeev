@@ -132,10 +132,76 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 }
 
 /* News */
-.news { list-style: none; margin: 0; padding: 0; }
+/* .news { list-style: none; margin: 0; padding: 0; }
 .news li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; padding: 9px 0; }
 .news li + li { border-top: 1px dashed var(--rule); }
-.news .venue { justify-self: start; }
+.news .venue { justify-self: start; } */
+
+/* News scrolling container */
+.news-container {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 12px;
+  margin-top: 15px;
+  scroll-behavior: smooth;
+}
+
+/* News list */
+.news {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Individual news items */
+.news li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e5e5;
+  line-height: 1.6;
+}
+
+/* Venue name */
+.news .venue {
+  justify-self: start;
+  font-weight: 600;
+  color: #2563a6;
+}
+
+/* Scrollbar styling */
+.news-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.news-container::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 10px;
+}
+
+.news-container::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .news-container {
+    max-height: 250px;
+  }
+
+  .news li {
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+  }
+}
+
 
 /* Publications */
 .year-group { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 24px; margin-bottom: 20px; }
@@ -186,6 +252,8 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 
 /* Footer */
 .footer { margin-top: 64px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+
+
 
 /* ---------- Responsive ---------- */
 @media (max-width: 820px) {
